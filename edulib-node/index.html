@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduLib — Библиотека учебных материалов</title>
+<style>
+:root {
+--primary: #2563eb;
+--primary-dark: #1d4ed8;
+--bg: #f8fafc;
+--text: #1e293b;
+--muted: #64748b;
+--card: #ffffff;
+--border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.6; }
+header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+.container { max-width: 1150px; margin: 0 auto; padding: 0 20px; }
+.nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+.logo { font-size: 22px; font-weight: 800; color: var(--primary); }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--text); font-weight: 500; }
+.btn { display: inline-block; background: var(--primary); color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
+.btn:hover { background: var(--primary-dark); }
+.btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+.hero { padding: 80px 0; background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%); text-align: center; }
+.hero h1 { font-size: 42px; margin-bottom: 20px; max-width: 800px; margin-inline: auto; }
+.hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin: 0 auto 32px; }
+.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: -40px auto 60px; max-width: 1000px; }
+.stat-card { background: var(--card); padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); text-align: center; }
+.stat-card h3 { font-size: 32px; color: var(--primary); }
+.section { padding: 60px 0; }
+.section-title { text-align: center; font-size: 32px; margin-bottom: 12px; }
+.section-subtitle { text-align: center; color: var(--muted); margin-bottom: 40px; }
+.filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+.filter-btn { padding: 8px 18px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-weight: 500; }
+.filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.search-box { max-width: 500px; margin: 0 auto 40px; }
+.search-box input { width: 100%; padding: 14px 20px; border-radius: 10px; border: 1px solid var(--border); font-size: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: #dbeafe; color: var(--primary); margin-bottom: 12px; width: fit-content; }
+.card h4 { font-size: 20px; margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 16px; font-size: 14px; color: var(--muted); }
+.card-footer button { background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer; }
+.cta-block { background: var(--primary); color: #fff; padding: 60px 20px; border-radius: 16px; text-align: center; margin: 40px 0; }
+.cta-form { display: flex; gap: 12px; justify-content: center; max-width: 500px; margin: 24px auto 0; flex-wrap: wrap; }
+.cta-form input { flex: 1; min-width: 220px; padding: 14px 16px; border-radius: 8px; border: none; font-size: 16px; }
+.cta-form button { background: #1e293b; color: #fff; }
+footer { background: #0f172a; color: #94a3b8; padding: 40px 0; text-align: center; margin-top: 60px; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+.modal-overlay.active { display: flex; }
+.modal { background: var(--card); padding: 32px; border-radius: 16px; max-width: 420px; width: 100%; position: relative; text-align: center; }
+.modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+.modal input { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 14px; font-size: 15px; }
+.modal .btn { width: 100%; }
+.success-msg { display: none; color: #16a34a; font-weight: 600; margin-top: 12px; }
+.error-msg { display: none; color: #dc2626; font-weight: 600; margin-top: 12px; }
+@media (max-width: 768px) {
+.nav-links { display: none; }
+.hero h1 { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container nav">
+<div class="logo">EduLib</div>
+<ul class="nav-links">
+<li><a href="#catalog">Каталог</a></li>
+<li><a href="#how">Как это работает</a></li>
+<li><a href="#webinar">Вебинары</a></li>
+</ul>
+<button class="btn" onclick="openModal(1, 'Конспект: Производные и интегралы')">Скачать бесплатно</button>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<h1>Библиотека учебных материалов для студентов и преподавателей</h1>
+<p>Конспекты, видеоуроки, методички и тесты в одном месте. Скачайте пробный материал бесплатно прямо сейчас.</p>
+<div class="hero-buttons">
+<button class="btn" onclick="openModal(1, 'Конспект: Производные и интегралы')">Скачать пробный конспект</button>
+<a href="#catalog" class="btn btn-outline">Смотреть каталог</a>
+</div>
+</div>
+</section>
+
+<div class="container">
+<div class="stats">
+<div class="stat-card"><h3 id="statCount">—</h3><p>учебных материалов</p></div>
+<div class="stat-card"><h3 id="statCats">—</h3><p>предметов и направлений</p></div>
+<div class="stat-card"><h3>24/7</h3><p>доступ с любого устройства</p></div>
+</div>
+</div>
+
+<section class="section" id="catalog">
+<div class="container">
+<h2 class="section-title">Каталог материалов</h2>
+<p class="section-subtitle">Выберите предмет или воспользуйтесь поиском</p>
+
+<div class="filters" id="filters">
+<button class="filter-btn active" onclick="filterMaterials('all', this)">Все</button>
+</div>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Поиск по названию материала..." oninput="renderMaterials()">
+</div>
+
+<div class="grid" id="materialsGrid"></div>
+</div>
+</section>
+
+<section class="section" id="how" style="background: #fff;">
+<div class="container">
+<h2 class="section-title">Как это работает</h2>
+<p class="section-subtitle">Три простых шага до отличной оценки</p>
+<div class="grid">
+<div class="card">
+<span class="badge">Шаг 1</span>
+<h4>Выбираете материал</h4>
+<p>Найдите нужный конспект, видеолекцию или тест по предмету в каталоге.</p>
+</div>
+<div class="card">
+<span class="badge">Шаг 2</span>
+<h4>Оставляете e-mail</h4>
+<p>Укажите почту, чтобы получить ссылку на скачивание файла или доступ к уроку.</p>
+</div>
+<div class="card">
+<span class="badge">Шаг 3</span>
+<h4>Учитесь и сдаете экзамены</h4>
+<p>Используйте структурированные материалы в удобное время с любого устройства.</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="container" id="webinar">
+<div class="cta-block">
+<h2>Бесплатный вебинар: «Как подготовиться к сессии за 7 дней»</h2>
+<p>Запишитесь на открытый онлайн-урок и получите подборку лучших шпаргалок на почту.</p>
+<form class="cta-form" onsubmit="submitWebinar(event)">
+<input type="text" id="webinarName" placeholder="Ваше имя" required>
+<input type="email" id="webinarEmail" placeholder="Ваш e-mail" required>
+<button type="submit" class="btn">Записаться</button>
+</form>
+<p id="webinarSuccess" class="success-msg" style="color:#fff;">Вы успешно записаны. Данные сохранены.</p>
+<p id="webinarError" class="error-msg" style="color:#fecaca;">Ошибка. Проверьте данные.</p>
+</div>
+</div>
+
+<footer>
+<div class="container">
+<p>2025 EduLib — Библиотека учебных материалов. Целевые действия обрабатываются на Node.js.</p>
+</div>
+</footer>
+
+<div class="modal-overlay" id="downloadModal">
+<div class="modal">
+<button class="modal-close" onclick="closeModal()">&times;</button>
+<h3 id="modalTitle">Скачать материал</h3>
+<p>Введите имя и e-mail — файл скачается сразу после подтверждения.</p>
+<form onsubmit="submitDownload(event)">
+<input type="hidden" id="materialId" value="1">
+<input type="hidden" id="materialTitle" value="">
+<input type="text" id="userName" placeholder="Ваше имя" required>
+<input type="email" id="userEmail" placeholder="Ваш e-mail" required>
+<button type="submit" class="btn" id="downloadBtn">Получить файл</button>
+</form>
+<div class="success-msg" id="downloadSuccess">Заявка сохранена. Файл скачивается...</div>
+<div class="error-msg" id="downloadError">Ошибка отправки. Попробуйте ещё раз.</div>
+</div>
+</div>
+
+<script>
+let materials = [];
+let currentCategory = 'all';
+
+async function loadMaterials() {
+try {
+const res = await fetch('/materials.json');
+materials = await res.json();
+} catch (e) {
+materials = [];
+}
+buildFilters();
+updateStats();
+renderMaterials();
+}
+
+function buildFilters() {
+const filters = document.getElementById('filters');
+const cats = [...new Set(materials.map(m => m.category))];
+filters.innerHTML = '<button class="filter-btn active" onclick="filterMaterials(\'all\', this)">Все</button>';
+cats.forEach(cat => {
+const btn = document.createElement('button');
+btn.className = 'filter-btn';
+btn.textContent = cat;
+btn.onclick = () => filterMaterials(cat, btn);
+filters.appendChild(btn);
+});
+}
+
+function updateStats() {
+document.getElementById('statCount').textContent = materials.length + '+';
+document.getElementById('statCats').textContent = new Set(materials.map(m => m.category)).size;
+}
+
+function renderMaterials() {
+const grid = document.getElementById('materialsGrid');
+const query = document.getElementById('searchInput').value.toLowerCase();
+
+const filtered = materials.filter(item => {
+const matchCategory = currentCategory === 'all' || item.category === currentCategory;
+const matchQuery = item.title.toLowerCase().includes(query);
+return matchCategory && matchQuery;
+});
+
+if (!filtered.length) {
+grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">Ничего не найдено.</p>';
+return;
+}
+
+grid.innerHTML = filtered.map(item => `
+<div class="card">
+<div>
+<span class="badge">${item.category}</span>
+<h4>${item.title}</h4>
+<p>Тип: ${item.type} • Объём: ${item.pages}</p>
+</div>
+<div class="card-footer">
+<span>Бесплатно</span>
+<button onclick="openModal(${item.id}, '${item.title.replace(/'/g, "\\'")}')">Скачать</button>
+</div>
+</div>
+`).join('');
+}
+
+function filterMaterials(category, btn) {
+currentCategory = category;
+document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+renderMaterials();
+}
+
+function openModal(id, title) {
+document.getElementById('materialId').value = id;
+document.getElementById('materialTitle').value = title;
+document.getElementById('modalTitle').innerText = 'Скачать: ' + title;
+document.getElementById('downloadSuccess').style.display = 'none';
+document.getElementById('downloadError').style.display = 'none';
+document.getElementById('downloadModal').classList.add('active');
+}
+
+function closeModal() {
+document.getElementById('downloadModal').classList.remove('active');
+}
+
+async function submitDownload(e) {
+e.preventDefault();
+const btn = document.getElementById('downloadBtn');
+btn.disabled = true;
+btn.innerText = 'Отправка...';
+
+const payload = {
+action: 'download',
+name: document.getElementById('userName').value.trim(),
+email: document.getElementById('userEmail').value.trim(),
+material_id: document.getElementById('materialId').value,
+material_title: document.getElementById('materialTitle').value
+};
+
+try {
+const res = await fetch('/api/lead', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(payload)
+});
+const data = await res.json();
+
+if (data.ok) {
+document.getElementById('downloadSuccess').style.display = 'block';
+window.location.href = '/download/' + encodeURIComponent(payload.material_id) + '?token=' + encodeURIComponent(data.token);
+setTimeout(() => {
+closeModal();
+e.target.reset();
+btn.disabled = false;
+btn.innerText = 'Получить файл';
+}, 1500);
+} else {
+document.getElementById('downloadError').innerText = data.error || 'Ошибка';
+document.getElementById('downloadError').style.display = 'block';
+btn.disabled = false;
+btn.innerText = 'Получить файл';
+}
+} catch (err) {
+document.getElementById('downloadError').style.display = 'block';
+btn.disabled = false;
+btn.innerText = 'Получить файл';
+}
+}
+
+async function submitWebinar(e) {
+e.preventDefault();
+const payload = {
+action: 'webinar',
+name: document.getElementById('webinarName').value.trim(),
+email: document.getElementById('webinarEmail').value.trim(),
+material_title: 'Вебинар: Как подготовиться к сессии за 7 дней'
+};
+
+try {
+const res = await fetch('/api/lead', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(payload)
+});
+const data = await res.json();
+if (data.ok) {
+document.getElementById('webinarSuccess').style.display = 'block';
+document.getElementById('webinarError').style.display = 'none';
+e.target.reset();
+} else {
+document.getElementById('webinarError').style.display = 'block';
+}
+} catch {
+document.getElementById('webinarError').style.display = 'block';
+}
+}
+
+document.getElementById('downloadModal').addEventListener('click', function(e) {
+if (e.target === this) closeModal();
+});
+
+loadMaterials();
+</script>
+</body>
+</html>
