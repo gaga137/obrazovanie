@@ -1,0 +1,16 @@
+[
+  {
+    "name": "kaki",
+    "email": "nelliprofi@gmail.com",
+    "passHash": "a20a1d60b1eeea6b2a632e97983663425d7794a493346461ecfe84ce69485c77",
+    "token": "b89d72a82b34838f9b2e650bae06da5d60810c66330fb3a6",
+    "createdAt": "2026-12-23T10:44:49.067Z"
+  },
+  {
+    "name": "kaki",
+    "email": "wewc@gmail.com",
+    "passHash": "2e91f64857539bce3ff0c4e6201759eba6d45d4e5dcfcb319807dafaaa58b647",
+    "token": "45085a5146ffffaf32296fe63a39fb44bf7f14299607cc53",
+    "createdAt": "2026-12-23T10:48:20.916Z"
+  }
+]
