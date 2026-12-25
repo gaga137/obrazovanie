@@ -72,7 +72,6 @@
         body.logged-in .guest-only { display: none !important; }
         body:not(.logged-in) .user-only { display: none !important; }
 
-        /* Фон-сетка + снег */
         .bg-grid {
             position: fixed;
             inset: 0;
@@ -96,7 +95,6 @@
             opacity: .85;
         }
 
-        /* Гирлянда сверху */
         .garland {
             position: fixed;
             top: 0;
@@ -206,7 +204,6 @@
         }
         [data-theme="dark"] .btn { color: #041022; }
 
-        /* Герой */
         .hero {
             padding: 84px 0 60px;
             position: relative;
@@ -252,7 +249,6 @@
         }
         .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
 
-        /* Ёлка из резких треугольников */
         .tree-box { display: flex; justify-content: center; align-items: flex-end; min-height: 280px; }
         .tree {
             position: relative;
@@ -465,7 +461,6 @@
             font-size: 14px;
         }
 
-        /* Модалки */
         .modal-overlay, .material-overlay {
             position: fixed;
             inset: 0;
@@ -604,6 +599,17 @@
         @media (max-width: 560px) {
             .modal-overlay, .material-overlay { align-items: flex-end; padding: 0; }
             .modal, .material-modal { max-width: 100%; }
+        }
+
+        [data-theme="dark"] .btn-outline {
+            background: #0a1630;
+            color: #7dd3fc;
+            border: 2px solid #7dd3fc;
+            box-shadow: 4px 4px 0 #7dd3fc;
+        }
+        [data-theme="dark"] .btn-outline:hover {
+            background: #7dd3fc;
+            color: #041022;
         }
     </style>
 </head>
