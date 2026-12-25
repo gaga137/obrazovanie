@@ -1,1955 +1,658 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="EduLib — библиотека учебных материалов: конспекты, видеоуроки, методички и тесты. Доступ открывается после регистрации.">
-    <meta name="theme-color" content="#f1f5ff">
-    <title>EduLib — Библиотека учебных материалов</title>
-    <script>
-        (function () {
-            try {
-                var t = localStorage.getItem('edulib_theme') || 'light';
-                document.documentElement.dataset.theme = t;
-                var m = document.querySelector('meta[name="theme-color"]');
-                if (m) m.setAttribute('content', t === 'dark' ? '#0a0f1e' : '#f1f5ff');
-            } catch (e) {
-                document.documentElement.dataset.theme = 'light';
-            }
-        })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --violet: #7c3aed;
-            --cyan: #06b6d4;
-            --bg: #f1f5ff;
-            --text: #0f172a;
-            --muted: #64748b;
-            --card: rgba(255, 255, 255, 0.76);
-            --border: rgba(148, 163, 184, 0.28);
-            --shadow: 0 14px 44px rgba(37, 99, 235, 0.13);
-            --header-bg: rgba(255, 255, 255, 0.7);
-            --header-bg-scrolled: rgba(255, 255, 255, 0.9);
-            --input-bg: rgba(255, 255, 255, 0.86);
-            --modal-bg: #ffffff;
-            --chip-bg: rgba(255, 255, 255, 0.92);
-        }
-        [data-theme="dark"] {
-            --primary: #60a5fa;
-            --primary-dark: #3b82f6;
-            --violet: #a78bfa;
-            --cyan: #22d3ee;
-            --bg: #0a0f1e;
-            --text: #e2e8f0;
-            --muted: #94a3b8;
-            --card: rgba(30, 41, 59, 0.72);
-            --border: rgba(100, 116, 139, 0.32);
-            --shadow: 0 14px 44px rgba(0, 0, 0, 0.45);
-            --header-bg: rgba(15, 23, 42, 0.75);
-            --header-bg-scrolled: rgba(15, 23, 42, 0.94);
-            --input-bg: rgba(30, 41, 59, 0.75);
-            --modal-bg: #1e293b;
-            --chip-bg: rgba(30, 41, 59, 0.9);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>EduLib — Библиотека учебных материалов</title>
+<script>
+(function () {
+try {
+var t = localStorage.getItem('edulib_theme') || 'light';
+document.documentElement.dataset.theme = t;
+} catch (e) {
+document.documentElement.dataset.theme = 'light';
+}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+--primary: #2563eb;
+--primary-dark: #1d4ed8;
+--violet: #7c3aed;
+--cyan: #06b6d4;
+--bg: #f1f5ff;
+--text: #0f172a;
+--muted: #64748b;
+--card: rgba(255, 255, 255, 0.76);
+--border: rgba(148, 163, 184, 0.28);
+--shadow: 0 14px 44px rgba(37, 99, 235, 0.13);
+--header-bg: rgba(255, 255, 255, 0.7);
+--header-bg-scrolled: rgba(255, 255, 255, 0.9);
+--input-bg: rgba(255, 255, 255, 0.86);
+--modal-bg: #ffffff;
+--chip-bg: rgba(255, 255, 255, 0.92);
+}
+[data-theme="dark"] {
+--primary: #60a5fa;
+--primary-dark: #3b82f6;
+--violet: #a78bfa;
+--cyan: #22d3ee;
+--bg: #0a0f1e;
+--text: #e2e8f0;
+--muted: #94a3b8;
+--card: rgba(30, 41, 59, 0.72);
+--border: rgba(100, 116, 139, 0.32);
+--shadow: 0 14px 44px rgba(0, 0, 0, 0.45);
+--header-bg: rgba(15, 23, 42, 0.75);
+--header-bg-scrolled: rgba(15, 23, 42, 0.94);
+--input-bg: rgba(30, 41, 59, 0.75);
+--modal-bg: #1e293b;
+--chip-bg: rgba(30, 41, 59, 0.9);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', sans-serif; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+background: var(--bg); color: var(--text); line-height: 1.6;
+overflow-x: hidden; position: relative; min-height: 100vh;
+transition: background 0.4s ease, color 0.4s ease;
+}
+body.logged-in .guest-only { display: none !important; }
+body:not(.logged-in) .user-only { display: none !important; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', sans-serif; }
-        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-        body {
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
-            position: relative;
-            min-height: 100vh;
-            transition: background 0.4s ease, color 0.4s ease;
-        }
+.bg-mesh {
+position: fixed; inset: 0; z-index: -3;
+background:
+radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.18), transparent 38%),
+radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.16), transparent 42%),
+radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.14), transparent 42%),
+linear-gradient(135deg, #f8fafc 0%, #eef4ff 50%, #f5f3ff 100%);
+background-size: 200% 200%; animation: meshShift 18s ease infinite;
+}
+[data-theme="dark"] .bg-mesh {
+background:
+radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.28), transparent 38%),
+radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.24), transparent 42%),
+radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.20), transparent 42%),
+linear-gradient(135deg, #060a15 0%, #0f172a 50%, #1a0f2e 100%);
+}
+@keyframes meshShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
-        :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+header {
+background: var(--header-bg); backdrop-filter: blur(18px);
+border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
+transition: box-shadow 0.3s, background 0.3s, border-color 0.3s;
+}
+header.scrolled { box-shadow: 0 10px 34px rgba(15,23,42,0.09); background: var(--header-bg-scrolled); }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.nav { display: flex; justify-content: space-between; align-items: center; height: 72px; gap: 14px; }
+.logo {
+font-size: 23px; font-weight: 900; letter-spacing: -0.5px;
+background: linear-gradient(135deg, var(--primary), var(--violet), var(--cyan));
+background-size: 220% 220%; -webkit-background-clip: text; background-clip: text; color: transparent;
+animation: gradientMove 6s ease infinite; display: inline-flex; align-items: center; gap: 10px;
+cursor: pointer; border: none; background-color: transparent;
+}
+.logo-dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--violet)); animation: pulseDot 2s infinite; }
+@keyframes pulseDot { 0% { box-shadow: 0 0 0 0 rgba(37,99,235,0.55); } 70% { box-shadow: 0 0 0 12px rgba(37,99,235,0); } 100% { box-shadow: 0 0 0 0 rgba(37,99,235,0); } }
+@keyframes gradientMove { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
-        .skip-link {
-            position: absolute;
-            left: -9999px;
-            top: 0;
-            background: var(--primary);
-            color: #fff;
-            padding: 12px 18px;
-            border-radius: 0 0 10px 0;
-            z-index: 3000;
-            font-weight: 700;
-        }
-        .skip-link:focus { left: 0; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px; position: relative; padding: 6px 0; }
+.nav-links a:hover { color: var(--primary); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
 
-        body.logged-in .guest-only { display: none !important; }
-        body:not(.logged-in) .user-only { display: none !important; }
+.theme-toggle {
+width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border);
+background: var(--card); color: var(--text); cursor: pointer;
+display: inline-flex; align-items: center; justify-content: center; position: relative;
+}
+.theme-toggle svg { position: absolute; transition: opacity 0.3s, transform 0.5s; }
+.theme-toggle .sun-icon { opacity: 1; }
+.theme-toggle .moon-icon { opacity: 0; }
+[data-theme="dark"] .theme-toggle .sun-icon { opacity: 0; }
+[data-theme="dark"] .theme-toggle .moon-icon { opacity: 1; }
 
-        #particleCanvas { position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: 0.55; }
+.btn {
+display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+background: linear-gradient(135deg, var(--primary), var(--violet));
+color: #fff; padding: 13px 26px; border-radius: 12px; text-decoration: none;
+font-weight: 700; font-size: 15px; border: none; cursor: pointer;
+box-shadow: 0 8px 22px rgba(37,99,235,0.28); transition: transform 0.2s, box-shadow 0.25s;
+min-height: 44px;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(37,99,235,0.4); }
+.btn-outline { background: rgba(255,255,255,0.6); color: var(--primary); border: 1.5px solid rgba(37,99,235,0.35); box-shadow: none; }
+[data-theme="dark"] .btn-outline { background: rgba(30,41,59,0.55); border-color: rgba(96,165,250,0.4); }
 
-        .bg-mesh {
-            position: fixed;
-            inset: 0;
-            z-index: -3;
-            background:
-                radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.18), transparent 38%),
-                radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.16), transparent 42%),
-                radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.14), transparent 42%),
-                linear-gradient(135deg, #f8fafc 0%, #eef4ff 50%, #f5f3ff 100%);
-            background-size: 200% 200%;
-            animation: meshShift 18s ease infinite;
-        }
-        [data-theme="dark"] .bg-mesh {
-            background:
-                radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.28), transparent 38%),
-                radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.24), transparent 42%),
-                radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.20), transparent 42%),
-                linear-gradient(135deg, #060a15 0%, #0f172a 50%, #1a0f2e 100%);
-        }
-        @keyframes meshShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
+.hero { padding: 88px 0 70px; position: relative; overflow: hidden; text-align: center; }
+.hero h1 { font-size: clamp(30px, 4.4vw + 12px, 52px); line-height: 1.1; letter-spacing: -1.6px; font-weight: 900; margin-bottom: 20px; max-width: 860px; margin-inline: auto; }
+.hero h1 .gradient-text { background: linear-gradient(135deg, var(--primary), var(--violet), var(--cyan)); background-size: 240% 240%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradientMove 5s ease infinite; }
+.hero p { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 auto 32px; }
+.hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
-        .blob {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(85px);
-            opacity: 0.42;
-            z-index: -1;
-            pointer-events: none;
-            animation: blobFloat 16s ease-in-out infinite alternate;
-        }
-        .blob-1 { width: 380px; height: 380px; background: #93c5fd; top: -100px; left: -120px; }
-        .blob-2 { width: 420px; height: 420px; background: #c4b5fd; top: 30%; right: -160px; animation-delay: -4s; }
-        .blob-3 { width: 320px; height: 320px; background: #a5f3fc; bottom: -100px; left: 35%; animation-delay: -8s; }
-        [data-theme="dark"] .blob-1 { background: #1e3a8a; }
-        [data-theme="dark"] .blob-2 { background: #4c1d95; }
-        [data-theme="dark"] .blob-3 { background: #0e7490; }
-        @keyframes blobFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(40px, -30px) scale(1.08); }
-            100% { transform: translate(-30px, 40px) scale(0.94); }
-        }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin: 0 auto 64px; max-width: 1040px; }
+.stat-card { background: var(--card); border: 1px solid var(--border); padding: 28px 22px; border-radius: 18px; box-shadow: var(--shadow); text-align: center; }
+.stat-card h3 { font-size: clamp(30px, 3vw + 16px, 40px); font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 4px; }
+.stat-card p { color: var(--muted); font-size: 14px; font-weight: 500; }
 
-        #cursorAura {
-            position: fixed;
-            width: 340px;
-            height: 340px;
-            border-radius: 50%;
-            pointer-events: none;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.16) 0%, rgba(124, 58, 237, 0.08) 40%, transparent 70%);
-            transform: translate(-50%, -50%);
-            z-index: -1;
-            transition: opacity 0.3s;
-            opacity: 0;
-            mix-blend-mode: multiply;
-        }
-        [data-theme="dark"] #cursorAura {
-            background: radial-gradient(circle, rgba(96, 165, 250, 0.18) 0%, rgba(167, 139, 250, 0.1) 40%, transparent 70%);
-            mix-blend-mode: screen;
-        }
+.section { padding: 72px 0; }
+.section-title { text-align: center; font-size: clamp(24px, 3vw + 12px, 38px); font-weight: 900; letter-spacing: -1px; margin-bottom: 12px; }
+.section-subtitle { text-align: center; color: var(--muted); margin-bottom: 42px; font-size: 17px; }
 
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 0%;
-            background: linear-gradient(90deg, var(--primary), var(--violet), var(--cyan));
-            z-index: 2000;
-            box-shadow: 0 0 14px rgba(37, 99, 235, 0.8);
-            transform: translateZ(0);
-        }
+.filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 26px; flex-wrap: wrap; }
+.filter-btn { padding: 10px 20px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.82); cursor: pointer; font-weight: 600; font-size: 14px; color: var(--text); min-height: 40px; }
+[data-theme="dark"] .filter-btn { background: rgba(30,41,59,0.65); }
+.filter-btn.active { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border-color: transparent; box-shadow: 0 10px 24px rgba(37,99,235,0.34); }
 
-        header {
-            background: var(--header-bg);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            transition: box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s;
-        }
-        header.scrolled {
-            box-shadow: 0 10px 34px rgba(15, 23, 42, 0.09);
-            background: var(--header-bg-scrolled);
-            border-color: rgba(37, 99, 235, 0.18);
-        }
-        [data-theme="dark"] header.scrolled {
-            box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
-            border-color: rgba(96, 165, 250, 0.22);
-        }
+.search-box { max-width: 560px; margin: 0 auto 44px; position: relative; }
+.search-box input { width: 100%; padding: 16px 48px 16px 22px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 16px; outline: none; min-height: 48px; }
+.search-box input::placeholder { color: var(--muted); }
+.search-icon { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 
-        .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-        .nav { display: flex; justify-content: space-between; align-items: center; height: 72px; gap: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
+.card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s, box-shadow 0.3s; overflow: hidden; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(37,99,235,0.18); }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(124,58,237,0.12)); color: var(--primary); margin-bottom: 14px; width: fit-content; }
+.card h4 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px; font-size: 13px; color: var(--muted); }
+.card-footer button { background: none; border: none; color: var(--primary); font-weight: 800; cursor: pointer; font-size: 14px; padding: 6px 4px; }
 
-        .logo {
-            font-size: 23px;
-            font-weight: 900;
-            letter-spacing: -0.5px;
-            background: linear-gradient(135deg, var(--primary), var(--violet), var(--cyan));
-            background-size: 220% 220%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: gradientMove 6s ease infinite;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            background-color: transparent;
-            border: none;
-        }
-        .logo-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--violet));
-            box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55);
-            animation: pulseDot 2s infinite;
-        }
-        @keyframes pulseDot {
-            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
-            70% { box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
-        }
-        @keyframes gradientMove {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
+.cta-block { background: linear-gradient(135deg, #1d4ed8, #6d28d9, #0891b2); background-size: 240% 240%; animation: gradientMove 10s ease infinite; color: #fff; padding: 68px 24px; border-radius: 26px; text-align: center; margin: 40px 0; box-shadow: 0 26px 60px rgba(37,99,235,0.34); }
+.cta-block h2 { font-size: clamp(22px, 3vw + 12px, 34px); font-weight: 900; margin-bottom: 12px; }
+.cta-block p { opacity: 0.92; margin-bottom: 26px; font-size: 17px; }
+.cta-block .btn { background: #fff; color: #1d4ed8; }
 
-        .nav-links { display: flex; gap: 28px; list-style: none; }
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text);
-            font-weight: 600;
-            font-size: 15px;
-            position: relative;
-            padding: 6px 0;
-            transition: color 0.25s;
-        }
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            bottom: 0;
-            width: 0;
-            height: 2px;
-            transform: translateX(-50%);
-            background: linear-gradient(90deg, var(--primary), var(--violet), var(--cyan));
-            transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            border-radius: 2px;
-        }
-        .nav-links a:hover { color: var(--primary); }
-        .nav-links a:hover::after { width: 100%; }
+footer { background: #0b1220; color: #94a3b8; padding: 46px 0; text-align: center; margin-top: 70px; }
 
-        .nav-right { display: flex; align-items: center; gap: 10px; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+.modal-overlay.active { display: flex; }
+.modal { background: var(--modal-bg); padding: 36px 32px 30px; border-radius: 24px; max-width: 430px; width: 100%; position: relative; text-align: center; box-shadow: 0 34px 80px rgba(15,23,42,0.35); animation: modalPop 0.4s both; }
+@keyframes modalPop { from { opacity: 0; transform: scale(0.86) translateY(18px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; background: none; border: none; font-size: 26px; cursor: pointer; color: var(--muted); border-radius: 50%; }
+.modal h3 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+.modal p { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
 
-        .theme-toggle {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--card);
-            backdrop-filter: blur(10px);
-            color: var(--text);
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, border-color 0.25s, color 0.25s;
-        }
-        .theme-toggle svg { position: absolute; transition: opacity 0.3s ease, transform 0.5s ease; }
-        .theme-toggle .sun-icon { opacity: 1; transform: rotate(0) scale(1); }
-        .theme-toggle .moon-icon { opacity: 0; transform: rotate(-90deg) scale(0.6); }
-        [data-theme="dark"] .theme-toggle .sun-icon { opacity: 0; transform: rotate(90deg) scale(0.6); }
-        [data-theme="dark"] .theme-toggle .moon-icon { opacity: 1; transform: rotate(0) scale(1); }
+.field { position: relative; margin-bottom: 16px; text-align: left; }
+.field input { width: 100%; padding: 16px 44px 14px 16px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px; outline: none; background: var(--modal-bg); color: var(--text); min-height: 48px; }
+[data-theme="dark"] .field input { background: #0f172a; }
+.field label { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; pointer-events: none; transition: all 0.2s; padding: 0 4px; }
+.field input:focus + label, .field input:not(:placeholder-shown) + label { top: 0; font-size: 11px; font-weight: 700; color: var(--primary); background: var(--modal-bg); }
+[data-theme="dark"] .field input:focus + label, [data-theme="dark"] .field input:not(:placeholder-shown) + label { background: #1e293b; }
+.modal .btn { width: 100%; }
+.switch-link { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--primary); cursor: pointer; background: none; border: none; }
+.error-msg { display: none; color: #dc2626; font-weight: 700; margin-top: 12px; font-size: 14px; }
+.success-msg { display: none; color: #16a34a; font-weight: 700; margin-top: 12px; }
 
-        .burger {
-            display: none;
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--card);
-            cursor: pointer;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 5px;
-            padding: 0;
-        }
-        .burger span {
-            display: block;
-            width: 20px;
-            height: 2px;
-            background: var(--text);
-            border-radius: 2px;
-            transition: transform 0.3s ease, opacity 0.3s ease;
-        }
-        .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .burger.open span:nth-child(2) { opacity: 0; }
-        .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.user-chip { font-size: 14px; font-weight: 700; padding: 7px 14px; border-radius: 999px; background: rgba(37,99,235,0.1); color: var(--primary); display: inline-flex; align-items: center; gap: 8px; margin-right: 10px; }
+[data-theme="dark"] .user-chip { background: rgba(96,165,250,0.15); }
+.user-avatar { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
 
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 72px;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: var(--header-bg-scrolled);
-            backdrop-filter: blur(18px);
-            padding: 26px 20px;
-            flex-direction: column;
-            gap: 14px;
-            z-index: 95;
-            animation: menuSlide 0.25s ease;
-        }
-        .mobile-menu.open { display: flex; }
-        @keyframes menuSlide {
-            from { opacity: 0; transform: translateY(-12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .mobile-menu a {
-            text-decoration: none;
-            color: var(--text);
-            font-weight: 700;
-            font-size: 18px;
-            padding: 14px 16px;
-            border-radius: 14px;
-            background: var(--card);
-            border: 1px solid var(--border);
-        }
-        .mobile-menu a:active { transform: scale(0.98); }
-        .mobile-menu .btn { width: 100%; padding: 16px; font-size: 16px; }
-        .mobile-menu .user-chip { width: 100%; justify-content: center; margin: 0; padding: 14px; }
+/* Просмотр материала (модальное окно вместо отдельной страницы) */
+.material-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.7); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 1100; padding: 20px; }
+.material-overlay.active { display: flex; }
+.material-modal { background: var(--modal-bg); border-radius: 24px; max-width: 820px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; padding: 34px; box-shadow: 0 34px 80px rgba(0,0,0,0.5); animation: modalPop 0.35s both; }
+.material-modal h2 { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+.material-modal .meta { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.material-modal .block { background: rgba(241,245,255,0.82); border-left: 4px solid var(--primary); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+[data-theme="dark"] .material-modal .block { background: rgba(15,23,42,0.6); }
+.material-modal .block h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+.material-modal .block p { color: #334155; font-size: 14px; }
+[data-theme="dark"] .material-modal .block p { color: #cbd5e1; }
+.material-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
 
-        .btn {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: linear-gradient(135deg, var(--primary), var(--violet));
-            background-size: 200% 200%;
-            color: #fff;
-            padding: 13px 26px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 15px;
-            border: none;
-            cursor: pointer;
-            overflow: hidden;
-            isolation: isolate;
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, background-position 0.45s;
-            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
-            min-height: 44px;
-        }
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -130%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-            transform: skewX(-20deg);
-            transition: left 0.65s ease;
-            z-index: 1;
-        }
-        .btn:active { transform: translateY(0) scale(0.97); }
-
-        .ripple {
-            position: absolute;
-            border-radius: 50%;
-            transform: scale(0);
-            background: rgba(255, 255, 255, 0.45);
-            animation: rippleAnim 0.65s ease-out forwards;
-            pointer-events: none;
-            z-index: 0;
-        }
-        @keyframes rippleAnim { to { transform: scale(3.2); opacity: 0; } }
-
-        .btn-outline {
-            background: rgba(255, 255, 255, 0.6);
-            color: var(--primary);
-            border: 1.5px solid rgba(37, 99, 235, 0.35);
-            box-shadow: none;
-        }
-        .btn-outline::before { background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.12), transparent); }
-        .btn-outline .ripple { background: rgba(37, 99, 235, 0.2); }
-        [data-theme="dark"] .btn-outline {
-            background: rgba(30, 41, 59, 0.55);
-            border-color: rgba(96, 165, 250, 0.4);
-        }
-
-        .hero { padding: 88px 0 70px; position: relative; overflow: hidden; }
-        .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: center; }
-        .hero-left { text-align: left; }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: 999px;
-            background: rgba(37, 99, 235, 0.09);
-            border: 1px solid rgba(37, 99, 235, 0.22);
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 13px;
-            margin-bottom: 20px;
-            animation: fadeInUp 0.7s ease both;
-        }
-        .hero-badge span.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: pulseDot 1.8s infinite; }
-        [data-theme="dark"] .hero-badge { background: rgba(96, 165, 250, 0.12); border-color: rgba(96, 165, 250, 0.32); }
-
-        .hero h1 {
-            font-size: clamp(30px, 4.4vw + 12px, 52px);
-            line-height: 1.1;
-            letter-spacing: -1.6px;
-            font-weight: 900;
-            margin-bottom: 20px;
-            animation: fadeInUp 0.8s 0.08s ease both;
-        }
-        .hero h1 .gradient-text {
-            background: linear-gradient(135deg, var(--primary), var(--violet), var(--cyan));
-            background-size: 240% 240%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: gradientMove 5s ease infinite;
-        }
-        .hero p {
-            font-size: 18px;
-            color: var(--muted);
-            max-width: 520px;
-            margin: 0 0 32px;
-            animation: fadeInUp 0.8s 0.16s ease both;
-        }
-        .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeInUp 0.8s 0.24s ease both; }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(26px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero-visual { position: relative; perspective: 1100px; animation: fadeInUp 0.9s 0.3s ease both; }
-        .mockup-stage { position: relative; transform-style: preserve-3d; transition: transform 0.18s ease-out; }
-        .mockup-window {
-            position: relative;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(148, 163, 184, 0.32);
-            border-radius: 22px;
-            box-shadow: 0 30px 70px rgba(37, 99, 235, 0.2);
-            padding: 18px;
-            overflow: hidden;
-        }
-        [data-theme="dark"] .mockup-window {
-            background: rgba(30, 41, 59, 0.75);
-            border-color: rgba(100, 116, 139, 0.35);
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
-        }
-        .mockup-window::after {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: 22px;
-            padding: 1px;
-            background: linear-gradient(135deg, rgba(37,99,235,0.45), rgba(124,58,237,0.35), rgba(6,182,212,0.4));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-            animation: borderGlow 6s linear infinite;
-        }
-        @keyframes borderGlow { 0% { filter: hue-rotate(0); } 100% { filter: hue-rotate(360deg); } }
-
-        .mockup-bar { display: flex; gap: 7px; margin-bottom: 16px; }
-        .mockup-bar i { width: 10px; height: 10px; border-radius: 50%; display: block; }
-        .mockup-bar i:nth-child(1) { background: #f87171; }
-        .mockup-bar i:nth-child(2) { background: #fbbf24; }
-        .mockup-bar i:nth-child(3) { background: #34d399; }
-
-        .mockup-search {
-            height: 38px;
-            border-radius: 10px;
-            background: rgba(241, 245, 255, 0.95);
-            border: 1px solid rgba(148, 163, 184, 0.28);
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            padding: 0 12px;
-            color: var(--muted);
-            font-size: 13px;
-            position: relative;
-            overflow: hidden;
-        }
-        [data-theme="dark"] .mockup-search { background: rgba(15, 23, 42, 0.65); border-color: rgba(100, 116, 139, 0.3); }
-        .mockup-search::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.12), transparent);
-            animation: scanLine 3.2s ease-in-out infinite;
-        }
-        @keyframes scanLine { 0% { left: -80%; } 60%, 100% { left: 140%; } }
-
-        .mockup-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .mockup-card {
-            background: #fff;
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            border-radius: 12px;
-            padding: 12px;
-            animation: floatMini 5s ease-in-out infinite alternate;
-        }
-        [data-theme="dark"] .mockup-card { background: rgba(15, 23, 42, 0.75); border-color: rgba(100, 116, 139, 0.3); }
-        .mockup-card:nth-child(2) { animation-delay: -1.6s; }
-        .mockup-card:nth-child(3) { animation-delay: -3.2s; }
-        .mockup-card:nth-child(4) { animation-delay: -4.8s; }
-        @keyframes floatMini { to { transform: translateY(-6px); } }
-
-        .mockup-line {
-            height: 8px;
-            border-radius: 99px;
-            background: linear-gradient(90deg, rgba(37,99,235,0.25), rgba(124,58,237,0.2));
-            margin-bottom: 8px;
-        }
-        .mockup-line.short { width: 60%; }
-        .mockup-line.tiny { width: 40%; height: 6px; opacity: 0.7; }
-
-        .orbit-chip {
-            position: absolute;
-            background: var(--chip-bg);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 10px 14px;
-            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.16);
-            font-size: 13px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            animation: chipFloat 6s ease-in-out infinite alternate;
-            z-index: 2;
-        }
-        .orbit-chip small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; }
-        .orbit-chip .chip-dot { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--cyan)); }
-        .orbit-chip.c1 { top: -18px; left: -22px; }
-        .orbit-chip.c2 { bottom: 30px; right: -24px; animation-delay: -2s; }
-        .orbit-chip.c3 { bottom: -20px; left: 16%; animation-delay: -4s; }
-        @keyframes chipFloat {
-            0% { transform: translateY(0) rotate(-1deg); }
-            100% { transform: translateY(-13px) rotate(1deg); }
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 22px;
-            margin: 10px auto 64px;
-            max-width: 1040px;
-        }
-        .stat-card {
-            position: relative;
-            background: var(--card);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border);
-            padding: 28px 22px;
-            border-radius: 18px;
-            box-shadow: var(--shadow);
-            text-align: center;
-            overflow: hidden;
-            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s, border-color 0.3s;
-        }
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.14), transparent 55%);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-        .stat-card h3 {
-            font-size: clamp(30px, 3vw + 16px, 40px);
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--primary), var(--violet));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 4px;
-        }
-        .stat-card p { color: var(--muted); font-size: 14px; font-weight: 500; }
-
-        .section { padding: 72px 0; }
-        .section-title {
-            text-align: center;
-            font-size: clamp(24px, 3vw + 12px, 38px);
-            font-weight: 900;
-            letter-spacing: -1px;
-            margin-bottom: 12px;
-        }
-        .section-subtitle { text-align: center; color: var(--muted); margin-bottom: 42px; font-size: 17px; }
-
-        .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 26px; flex-wrap: wrap; }
-        .filter-btn {
-            padding: 10px 20px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.82);
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            color: var(--text);
-            transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s, color 0.25s, box-shadow 0.25s;
-            min-height: 40px;
-        }
-        [data-theme="dark"] .filter-btn { background: rgba(30, 41, 59, 0.65); }
-        .filter-btn.active {
-            background: linear-gradient(135deg, var(--primary), var(--violet));
-            color: #fff;
-            border-color: transparent;
-            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.34);
-        }
-
-        .search-box { max-width: 560px; margin: 0 auto 44px; position: relative; }
-        .search-box input {
-            width: 100%;
-            padding: 16px 48px 16px 22px;
-            border-radius: 14px;
-            border: 1.5px solid var(--border);
-            background: var(--input-bg);
-            color: var(--text);
-            backdrop-filter: blur(10px);
-            font-size: 16px;
-            outline: none;
-            transition: border-color 0.25s, box-shadow 0.25s;
-            min-height: 48px;
-        }
-        .search-box input::placeholder { color: var(--muted); }
-        .search-box input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15), 0 14px 30px rgba(37, 99, 235, 0.14);
-        }
-        .search-icon {
-            position: absolute;
-            right: 18px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--muted);
-            pointer-events: none;
-            transition: color 0.25s, transform 0.25s;
-        }
-        .search-box input:focus + .search-icon { color: var(--primary); transform: translateY(-50%) scale(1.1); }
-
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
-
-        .card {
-            position: relative;
-            background: var(--card);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 26px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, border-color 0.3s;
-            overflow: hidden;
-            animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-        @keyframes cardEnter {
-            from { opacity: 0; transform: translateY(24px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(37, 99, 235, 0.16), transparent 46%);
-            opacity: 0;
-            transition: opacity 0.35s;
-            pointer-events: none;
-        }
-        .card::after {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: 20px;
-            padding: 1.5px;
-            background: conic-gradient(from var(--angle, 0deg), transparent 0%, rgba(37,99,235,0.7) 25%, rgba(124,58,237,0.7) 50%, rgba(6,182,212,0.7) 75%, transparent 100%);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity 0.35s;
-            animation: spinAngle 4s linear infinite;
-            pointer-events: none;
-        }
-        @property --angle {
-            syntax: '<angle>';
-            initial-value: 0deg;
-            inherits: false;
-        }
-        @keyframes spinAngle { to { --angle: 360deg; } }
-
-        .card > * { position: relative; z-index: 1; }
-
-        .badge {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(124,58,237,0.12));
-            color: var(--primary);
-            margin-bottom: 14px;
-            width: fit-content;
-        }
-        .card h4 { font-size: 20px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.3px; }
-        .card p { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
-
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            border-top: 1px solid var(--border);
-            padding-top: 16px;
-            font-size: 13px;
-            color: var(--muted);
-        }
-        .card-footer button {
-            background: none;
-            border: none;
-            color: var(--primary);
-            font-weight: 800;
-            cursor: pointer;
-            font-size: 14px;
-            padding: 6px 4px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: transform 0.2s, color 0.2s;
-            min-height: 36px;
-        }
-
-        .cta-block {
-            position: relative;
-            background: linear-gradient(135deg, #1d4ed8, #6d28d9, #0891b2);
-            background-size: 240% 240%;
-            animation: gradientMove 10s ease infinite;
-            color: #fff;
-            padding: 68px 24px;
-            border-radius: 26px;
-            text-align: center;
-            margin: 40px 0;
-            overflow: hidden;
-            box-shadow: 0 26px 60px rgba(37, 99, 235, 0.34);
-        }
-        .cta-block::before, .cta-block::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.12);
-            animation: blobFloat 11s infinite alternate;
-        }
-        .cta-block::before { width: 340px; height: 340px; top: -130px; right: -90px; }
-        .cta-block::after { width: 260px; height: 260px; bottom: -110px; left: -70px; animation-delay: -5s; }
-        .cta-block h2 { font-size: clamp(22px, 3vw + 12px, 34px); font-weight: 900; margin-bottom: 12px; position: relative; z-index: 1; }
-        .cta-block p { opacity: 0.92; margin-bottom: 26px; font-size: 17px; position: relative; z-index: 1; }
-        .cta-block .btn { background: #fff; color: #1d4ed8; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2); position: relative; z-index: 1; }
-
-        footer {
-            background: #0b1220;
-            color: #94a3b8;
-            padding: 46px 0;
-            text-align: center;
-            margin-top: 70px;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.55);
-            backdrop-filter: blur(10px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 20px;
-        }
-        .modal-overlay.active { display: flex; }
-
-        .modal {
-            background: var(--modal-bg);
-            padding: 36px 32px 30px;
-            border-radius: 24px;
-            max-width: 430px;
-            width: 100%;
-            position: relative;
-            text-align: center;
-            box-shadow: 0 34px 80px rgba(15, 23, 42, 0.35);
-            animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-        }
-        [data-theme="dark"] .modal { box-shadow: 0 34px 80px rgba(0, 0, 0, 0.65); }
-        @keyframes modalPop {
-            from { opacity: 0; transform: scale(0.86) translateY(18px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .modal.shake { animation: modalShake 0.42s ease; }
-        @keyframes modalShake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-10px); }
-            40% { transform: translateX(10px); }
-            60% { transform: translateX(-6px); }
-            80% { transform: translateX(6px); }
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            width: 40px;
-            height: 40px;
-            background: none;
-            border: none;
-            font-size: 26px;
-            cursor: pointer;
-            color: var(--muted);
-            transition: transform 0.25s, color 0.25s;
-            border-radius: 50%;
-        }
-
-        .modal h3 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
-        .modal p { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
-
-        .field { position: relative; margin-bottom: 16px; text-align: left; }
-        .field input {
-            width: 100%;
-            padding: 16px 44px 14px 16px;
-            border: 1.5px solid var(--border);
-            border-radius: 12px;
-            font-size: 15px;
-            outline: none;
-            background: var(--modal-bg);
-            color: var(--text);
-            transition: border-color 0.22s, box-shadow 0.22s;
-            min-height: 48px;
-        }
-        [data-theme="dark"] .field input { background: #0f172a; border-color: rgba(100, 116, 139, 0.35); }
-        .field input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14); }
-        .field label {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--muted);
-            font-size: 15px;
-            pointer-events: none;
-            transition: all 0.2s ease;
-            padding: 0 4px;
-        }
-        .field input:focus + label,
-        .field input:not(:placeholder-shown) + label {
-            top: 0;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--primary);
-            background: var(--modal-bg);
-        }
-        [data-theme="dark"] .field input:focus + label,
-        [data-theme="dark"] .field input:not(:placeholder-shown) + label { background: #1e293b; }
-
-        .toggle-pass {
-            position: absolute;
-            right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            cursor: pointer;
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            padding: 8px;
-            border-radius: 8px;
-            min-width: 40px;
-            min-height: 40px;
-            justify-content: center;
-        }
-        .modal .btn { width: 100%; margin-top: 4px; }
-
-        .switch-link {
-            display: inline-block;
-            margin-top: 16px;
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--primary);
-            cursor: pointer;
-            padding: 10px 6px;
-            background: none;
-            border: none;
-        }
-
-        .success-box { display: none; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0; }
-        .success-box.show { display: flex; }
-        .check-circle {
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            background: rgba(22, 163, 74, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: popCheck 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-        }
-        @keyframes popCheck {
-            from { transform: scale(0.4); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-        .check-circle svg path {
-            stroke-dasharray: 48;
-            stroke-dashoffset: 48;
-            animation: drawCheck 0.5s 0.15s ease forwards;
-        }
-        @keyframes drawCheck { to { stroke-dashoffset: 0; } }
-
-        .error-msg { display: none; color: #dc2626; font-weight: 700; margin-top: 12px; font-size: 14px; }
-
-        .user-chip {
-            font-size: 14px;
-            font-weight: 700;
-            margin-right: 12px;
-            padding: 7px 14px;
-            border-radius: 999px;
-            background: rgba(37, 99, 235, 0.1);
-            color: var(--primary);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        [data-theme="dark"] .user-chip { background: rgba(96, 165, 250, 0.15); }
-        .user-avatar {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--violet));
-            color: #fff;
-            font-size: 12px;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .to-top {
-            position: fixed;
-            right: 26px;
-            bottom: calc(26px + env(safe-area-inset-bottom));
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: none;
-            background: #fff;
-            color: var(--primary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.24);
-            opacity: 0;
-            transform: translateY(16px) scale(0.9);
-            pointer-events: none;
-            transition: opacity 0.3s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, background 0.4s ease;
-            z-index: 900;
-        }
-        .to-top.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-        .to-top svg.ring { position: absolute; inset: 0; transform: rotate(-90deg); }
-        .to-top svg.ring circle { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; transition: stroke-dashoffset 0.12s linear; }
-        [data-theme="dark"] .to-top { background: #1e293b; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
-
-        .reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        /* Hover-эффекты только для устройств с мышью */
-        @media (hover: hover) and (pointer: fine) {
-            .btn:hover {
-                transform: translateY(-2px) scale(1.025);
-                box-shadow: 0 16px 34px rgba(37, 99, 235, 0.4);
-                background-position: 100% 0;
-            }
-            .btn:hover::before { left: 150%; }
-            .btn-outline:hover { background: #fff; border-color: var(--primary); box-shadow: 0 12px 26px rgba(37, 99, 235, 0.16); }
-            [data-theme="dark"] .btn-outline:hover { background: rgba(30, 41, 59, 0.85); }
-            .theme-toggle:hover { transform: translateY(-2px) rotate(12deg); border-color: var(--primary); color: var(--primary); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22); }
-            .stat-card:hover { transform: translateY(-7px) scale(1.02); box-shadow: 0 20px 46px rgba(37, 99, 235, 0.2); border-color: rgba(37, 99, 235, 0.35); }
-            .stat-card:hover::before { opacity: 1; }
-            .filter-btn:hover { transform: translateY(-2px); border-color: var(--primary); color: var(--primary); box-shadow: 0 8px 18px rgba(37, 99, 235, 0.15); }
-            .card:hover { box-shadow: 0 24px 50px rgba(37, 99, 235, 0.18); }
-            [data-theme="dark"] .card:hover { box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55); }
-            .card:hover::before { opacity: 1; }
-            .card:hover::after { opacity: 1; }
-            .card-footer button:hover { transform: translateX(5px); color: var(--violet); }
-            .modal-close:hover { transform: rotate(90deg) scale(1.12); color: var(--text); }
-            .cta-block .btn:hover { background: #f8fafc; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28); }
-            .to-top:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 16px 36px rgba(37, 99, 235, 0.34); }
-        }
-        /* Отключить hover-залипание на тач-устройствах */
-        @media (hover: none) {
-            .card:hover, .card:active { transform: none; box-shadow: var(--shadow); }
-            .stat-card:hover, .stat-card:active { transform: none; }
-            .filter-btn:hover, .filter-btn:active { transform: none; }
-            .btn:hover, .btn:active { transform: none; }
-            .theme-toggle:hover, .theme-toggle:active { transform: none; }
-            .card:hover::before, .card:hover::after, .stat-card:hover::before { opacity: 0; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-            }
-            #particleCanvas, #cursorAura, .blob, .bg-mesh { display: none !important; }
-            .reveal { opacity: 1 !important; transform: none !important; }
-        }
-
-        @media (max-width: 960px) {
-            .hero-grid { grid-template-columns: 1fr; gap: 34px; }
-            .hero-left { text-align: center; }
-            .hero p { margin-inline: auto; }
-            .hero-buttons { justify-content: center; }
-            .hero-visual { max-width: 520px; margin: 0 auto; }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .burger { display: inline-flex; }
-            .hero { padding: 54px 0 46px; }
-            .section { padding: 56px 0; }
-            .container { padding: 0 16px; }
-            .grid { grid-template-columns: 1fr; gap: 18px; }
-            .stats { gap: 16px; margin-bottom: 48px; }
-            .card { padding: 22px; }
-            .orbit-chip.c1 { left: -4px; top: -14px; }
-            .orbit-chip.c2 { right: -4px; }
-            .orbit-chip.c3 { left: 6%; }
-            .hero-visual { max-width: 100%; padding: 0 8px; }
-            #authArea .btn { padding: 10px 16px; font-size: 13px; }
-            .to-top { right: 16px; width: 44px; height: 44px; }
-        }
-
-        @media (max-width: 560px) {
-            .modal-overlay { align-items: flex-end; padding: 0; }
-            .modal {
-                border-radius: 24px 24px 0 0;
-                max-width: 100%;
-                padding: 30px 22px calc(26px + env(safe-area-inset-bottom));
-                animation: sheetUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-            }
-            @keyframes sheetUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-            .modal.shake { animation: modalShake 0.42s ease; }
-            .modal-close { top: 10px; right: 10px; }
-            .user-chip { display: none; }
-            #authArea .btn { display: none; }
-            .hero-badge { font-size: 12px; padding: 7px 12px; }
-            .filters { gap: 8px; }
-            .filter-btn { padding: 9px 14px; font-size: 13px; }
-            .card h4 { font-size: 18px; }
-        }
-    </style>
+@media (max-width: 768px) {
+.nav-links { display: none; }
+.hero { padding: 54px 0 46px; }
+.grid { grid-template-columns: 1fr; gap: 18px; }
+.container { padding: 0 16px; }
+.material-modal { padding: 24px 18px; }
+}
+@media (max-width: 560px) {
+.modal-overlay { align-items: flex-end; padding: 0; }
+.modal { border-radius: 24px 24px 0 0; max-width: 100%; padding: 30px 22px 26px; }
+.material-overlay { padding: 0; align-items: flex-end; }
+.material-modal { border-radius: 24px 24px 0 0; max-height: 92vh; }
+}
+</style>
 </head>
 <body>
 
-<a href="#catalog" class="skip-link">Перейти к каталогу</a>
-
 <div class="bg-mesh"></div>
-<canvas id="particleCanvas" aria-hidden="true"></canvas>
-<div class="blob blob-1" aria-hidden="true"></div>
-<div class="blob blob-2" aria-hidden="true"></div>
-<div class="blob blob-3" aria-hidden="true"></div>
-<div id="cursorAura" aria-hidden="true"></div>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header id="header">
-    <div class="container nav">
-        <button class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="EduLib — на главную">
-            <span class="logo-dot"></span>EduLib
-        </button>
-        <ul class="nav-links">
-            <li><a href="#catalog">Каталог</a></li>
-            <li><a href="#how">Как это работает</a></li>
-            <li><a href="#cta">Доступ</a></li>
-        </ul>
-        <div class="nav-right">
-            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Сменить тему" aria-pressed="false">
-                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4"></circle>
-                    <line x1="12" y1="2" x2="12" y2="4"></line>
-                    <line x1="12" y1="20" x2="12" y2="22"></line>
-                    <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
-                    <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
-                    <line x1="2" y1="12" x2="4" y2="12"></line>
-                    <line x1="20" y1="12" x2="22" y2="12"></line>
-                    <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
-                    <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
-                </svg>
-                <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-            </button>
-            <div id="authArea">
-                <button class="btn guest-only" onclick="openAuth('register')">Регистрация</button>
-            </div>
-            <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Меню" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </div>
+<div class="container nav">
+<button class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="logo-dot"></span>EduLib</button>
+<ul class="nav-links">
+<li><a href="#catalog">Каталог</a></li>
+<li><a href="#cta">Доступ</a></li>
+</ul>
+<div class="nav-right">
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Сменить тему">
+<svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+<svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+<div id="authArea">
+<button class="btn guest-only" onclick="openAuth('register')">Регистрация</button>
+</div>
+</div>
+</div>
 </header>
 
-<nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <a href="#catalog" onclick="closeMenu()">Каталог</a>
-    <a href="#how" onclick="closeMenu()">Как это работает</a>
-    <a href="#cta" onclick="closeMenu()">Доступ</a>
-    <div id="mobileAuthArea"></div>
-</nav>
-
 <section class="hero">
-    <div class="container hero-grid">
-        <div class="hero-left">
-            <div class="hero-badge"><span class="dot"></span>Библиотека учебных материалов нового поколения</div>
-            <h1>Открывайте <span class="gradient-text">учебные материалы</span> после быстрой регистрации</h1>
-            <p>Конспекты, видеоуроки, методички и тесты в одном месте. Создайте аккаунт и получите полный доступ к каталогу.</p>
-            <div class="hero-buttons">
-                <button class="btn guest-only" onclick="openAuth('register')">Зарегистрироваться и открыть доступ</button>
-                <a href="#catalog" class="btn btn-outline user-only">Перейти к материалам</a>
-                <a href="#catalog" class="btn btn-outline guest-only">Смотреть каталог</a>
-            </div>
-        </div>
-
-        <div class="hero-visual" id="heroVisual">
-            <div class="mockup-stage" id="mockupStage">
-                <div class="orbit-chip c1">
-                    <span class="chip-dot"></span>
-                    <div>Конспекты<small>PDF и методички</small></div>
-                </div>
-                <div class="orbit-chip c2">
-                    <span class="chip-dot"></span>
-                    <div>Онлайн-тесты<small>Самопроверка знаний</small></div>
-                </div>
-                <div class="orbit-chip c3">
-                    <span class="chip-dot"></span>
-                    <div>Доступ 24/7<small>С любого устройства</small></div>
-                </div>
-                <div class="mockup-window">
-                    <div class="mockup-bar"><i></i><i></i><i></i></div>
-                    <div class="mockup-search">Поиск по материалам...</div>
-                    <div class="mockup-cards">
-                        <div class="mockup-card"><div class="mockup-line"></div><div class="mockup-line short"></div><div class="mockup-line tiny"></div></div>
-                        <div class="mockup-card"><div class="mockup-line"></div><div class="mockup-line short"></div><div class="mockup-line tiny"></div></div>
-                        <div class="mockup-card"><div class="mockup-line"></div><div class="mockup-line short"></div><div class="mockup-line tiny"></div></div>
-                        <div class="mockup-card"><div class="mockup-line"></div><div class="mockup-line short"></div><div class="mockup-line tiny"></div></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="container">
+<h1>Открывайте <span class="gradient-text">учебные материалы</span> после быстрой регистрации</h1>
+<p>Конспекты, видеоуроки, методички и тесты в одном месте. Создайте аккаунт и получите полный доступ к каталогу.</p>
+<div class="hero-buttons">
+<button class="btn guest-only" onclick="openAuth('register')">Зарегистрироваться и открыть доступ</button>
+<a href="#catalog" class="btn btn-outline">Смотреть каталог</a>
+</div>
+</div>
 </section>
 
 <div class="container">
-    <div class="stats">
-        <div class="stat-card reveal tilt-mini">
-            <h3 data-target="30" data-suffix="+">0</h3>
-            <p>учебных материалов</p>
-        </div>
-        <div class="stat-card reveal tilt-mini">
-            <h3 data-target="9" data-suffix="">0</h3>
-            <p>предметов и направлений</p>
-        </div>
-        <div class="stat-card reveal tilt-mini">
-            <h3 data-target="24" data-suffix="/7">0</h3>
-            <p>доступ после регистрации</p>
-        </div>
-    </div>
+<div class="stats">
+<div class="stat-card"><h3 id="statCount">30+</h3><p>учебных материалов</p></div>
+<div class="stat-card"><h3 id="statCats">9</h3><p>предметов и направлений</p></div>
+<div class="stat-card"><h3>24/7</h3><p>доступ после регистрации</p></div>
+</div>
 </div>
 
 <section class="section" id="catalog">
-    <div class="container">
-        <h2 class="section-title reveal">Каталог материалов</h2>
-        <p class="section-subtitle reveal">Выберите предмет или воспользуйтесь поиском</p>
-        <div class="filters reveal" id="filters">
-            <button class="filter-btn active" onclick="filterMaterials('all', this)">Все</button>
-        </div>
-        <div class="search-box reveal">
-            <input type="search" id="searchInput" placeholder="Поиск по названию материала..." oninput="onSearchInput()" aria-label="Поиск по материалам">
-            <span class="search-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-            </span>
-        </div>
-        <div class="grid" id="materialsGrid"></div>
-    </div>
-</section>
-
-<section class="section" id="how" style="background: rgba(255,255,255,0.55);">
-    <div class="container">
-        <h2 class="section-title reveal">Как это работает</h2>
-        <p class="section-subtitle reveal">Три шага до открытия материалов</p>
-        <div class="grid">
-            <div class="card reveal tilt-card">
-                <span class="badge">Шаг 1</span>
-                <h4>Выбираете материал</h4>
-                <p>Найдите нужный конспект, видеолекцию или тест по предмету в каталоге.</p>
-            </div>
-            <div class="card reveal tilt-card">
-                <span class="badge">Шаг 2</span>
-                <h4>Проходите регистрацию</h4>
-                <p>Укажите имя, e-mail и пароль — доступ откроется сразу без ожидания.</p>
-            </div>
-            <div class="card reveal tilt-card">
-                <span class="badge">Шаг 3</span>
-                <h4>Открываете материал</h4>
-                <p>Читайте конспект на сайте и сохраняйте его в виде файла документа.</p>
-            </div>
-        </div>
-    </div>
+<div class="container">
+<h2 class="section-title">Каталог материалов</h2>
+<p class="section-subtitle">Выберите предмет или воспользуйтесь поиском</p>
+<div class="filters" id="filters">
+<button class="filter-btn active" onclick="filterMaterials('all', this)">Все</button>
+</div>
+<div class="search-box">
+<input type="search" id="searchInput" placeholder="Поиск по названию материала..." oninput="renderMaterials()">
+<span class="search-icon">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+</span>
+</div>
+<div class="grid" id="materialsGrid"></div>
+</div>
 </section>
 
 <div class="container" id="cta">
-    <div class="cta-block reveal">
-        <h2 id="ctaTitle">Получите доступ ко всей библиотеке</h2>
-        <p id="ctaSubtitle">Регистрация занимает меньше минуты и открывает все материалы каталога.</p>
-        <button class="btn guest-only" onclick="openAuth('register')">Создать аккаунт</button>
-        <a href="#catalog" class="btn user-only">Перейти в каталог материалов</a>
-    </div>
+<div class="cta-block">
+<h2 id="ctaTitle">Получите доступ ко всей библиотеке</h2>
+<p id="ctaSubtitle">Регистрация занимает меньше минуты и открывает все материалы каталога.</p>
+<button class="btn guest-only" onclick="openAuth('register')">Создать аккаунт</button>
+<a href="#catalog" class="btn user-only">Перейти в каталог материалов</a>
+</div>
 </div>
 
 <footer>
-    <div class="container">
-        <p>2026 EduLib — Библиотека учебных материалов. Доступ к материалам открывается после регистрации.</p>
-    </div>
+<div class="container">
+<p>2025 EduLib — Библиотека учебных материалов. Статическая версия без сервера.</p>
+</div>
 </footer>
 
-<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">
-    <svg class="ring" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r="21" stroke-dasharray="131.95" stroke-dashoffset="131.95" id="ringProgress"></circle>
-    </svg>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="12" y1="19" x2="12" y2="5"></line>
-        <polyline points="5 12 12 5 19 12"></polyline>
-    </svg>
-</button>
+<!-- Модалка регистрации/входа -->
+<div class="modal-overlay" id="authModal">
+<div class="modal">
+<button class="modal-close" onclick="closeAuth()">&times;</button>
+<h3 id="authTitle">Регистрация</h3>
+<p id="authSubtitle">Создайте аккаунт, чтобы открыть материалы</p>
+<form onsubmit="submitAuth(event)">
+<div class="field" id="nameField">
+<input type="text" id="authName" placeholder=" ">
+<label for="authName">Ваше имя</label>
+</div>
+<div class="field">
+<input type="email" id="authEmail" placeholder=" " required>
+<label for="authEmail">Ваш e-mail</label>
+</div>
+<div class="field">
+<input type="password" id="authPassword" placeholder=" " required>
+<label for="authPassword">Пароль (минимум 4 символа)</label>
+</div>
+<button type="submit" class="btn" id="authBtn">Зарегистрироваться</button>
+</form>
+<div class="error-msg" id="authError">Ошибка</div>
+<div class="success-msg" id="authSuccess">Успешно</div>
+<button class="switch-link" id="authSwitch" onclick="toggleAuthMode()">Уже есть аккаунт? Войти</button>
+</div>
+</div>
 
-<div class="modal-overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
-    <div class="modal" id="authModalBox">
-        <button class="modal-close" onclick="closeAuth()" aria-label="Закрыть">&times;</button>
-
-        <div id="authFormWrap">
-            <h3 id="authTitle">Регистрация</h3>
-            <p id="authSubtitle">Создайте аккаунт, чтобы открыть материалы</p>
-            <form onsubmit="submitAuth(event)" novalidate>
-                <div class="field" id="nameField">
-                    <input type="text" id="authName" placeholder=" " autocomplete="name">
-                    <label for="authName">Ваше имя</label>
-                </div>
-                <div class="field">
-                    <input type="email" id="authEmail" placeholder=" " required autocomplete="email" inputmode="email">
-                    <label for="authEmail">Ваш e-mail</label>
-                </div>
-                <div class="field">
-                    <input type="password" id="authPassword" placeholder=" " required autocomplete="new-password">
-                    <label for="authPassword">Пароль (минимум 4 символа)</label>
-                    <button type="button" class="toggle-pass" onclick="togglePassword()" aria-label="Показать пароль">
-                        <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                            <circle cx="12" cy="12" r="3"></circle>
-                        </svg>
-                    </button>
-                </div>
-                <button type="submit" class="btn" id="authBtn">Зарегистрироваться</button>
-            </form>
-            <div class="error-msg" id="authError" role="alert">Ошибка</div>
-            <button type="button" class="switch-link" id="authSwitch" onclick="toggleAuthMode()">Уже есть аккаунт? Войти</button>
-        </div>
-
-        <div class="success-box" id="authSuccessBox">
-            <div class="check-circle" aria-hidden="true">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 6L9 17l-5-5"></path>
-                </svg>
-            </div>
-            <h3>Готово</h3>
-            <p>Открываем выбранный материал...</p>
-        </div>
-    </div>
+<!-- Модалка просмотра материала -->
+<div class="material-overlay" id="materialModal">
+<div class="material-modal">
+<button class="modal-close" onclick="closeMaterial()">&times;</button>
+<span class="badge" id="matBadge"></span>
+<h2 id="matTitle"></h2>
+<div class="meta" id="matMeta"></div>
+<div id="matSections"></div>
+<div class="material-actions">
+<button class="btn" onclick="saveMaterialDoc()">Сохранить файл</button>
+<button class="btn btn-outline" onclick="window.print()">Распечатать</button>
+<button class="btn btn-outline" onclick="closeMaterial()">Закрыть</button>
+</div>
+</div>
 </div>
 
 <script>
-(function () {
-    'use strict';
-
-    const tokenKey = 'edulib_token';
-    const userKey = 'edulib_user';
-    const themeKey = 'edulib_theme';
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
-
-    const el = {
-        header: document.getElementById('header'),
-        scrollProgress: document.getElementById('scrollProgress'),
-        toTop: document.getElementById('toTop'),
-        ring: document.getElementById('ringProgress'),
-        aura: document.getElementById('cursorAura'),
-        heroVisual: document.getElementById('heroVisual'),
-        mockupStage: document.getElementById('mockupStage'),
-        grid: document.getElementById('materialsGrid'),
-        filters: document.getElementById('filters'),
-        searchInput: document.getElementById('searchInput'),
-        authArea: document.getElementById('authArea'),
-        mobileAuthArea: document.getElementById('mobileAuthArea'),
-        ctaTitle: document.getElementById('ctaTitle'),
-        ctaSubtitle: document.getElementById('ctaSubtitle'),
-        modal: document.getElementById('authModal'),
-        modalBox: document.getElementById('authModalBox'),
-        formWrap: document.getElementById('authFormWrap'),
-        successBox: document.getElementById('authSuccessBox'),
-        authTitle: document.getElementById('authTitle'),
-        authSubtitle: document.getElementById('authSubtitle'),
-        authName: document.getElementById('authName'),
-        authEmail: document.getElementById('authEmail'),
-        authPassword: document.getElementById('authPassword'),
-        authBtn: document.getElementById('authBtn'),
-        authError: document.getElementById('authError'),
-        authSwitch: document.getElementById('authSwitch'),
-        nameField: document.getElementById('nameField'),
-        eyeIcon: document.getElementById('eyeIcon'),
-        burger: document.getElementById('burger'),
-        mobileMenu: document.getElementById('mobileMenu'),
-        themeToggle: document.getElementById('themeToggle')
-    };
-
-    let materials = [];
-    let currentCategory = 'all';
-    let authMode = 'register';
-    let pendingMaterial = null;
-    let lastFocusBeforeModal = null;
-
-    const ringLength = 2 * Math.PI * 21;
-
-    function getToken() { return localStorage.getItem(tokenKey) || ''; }
-    function getUser() {
-        try { return JSON.parse(localStorage.getItem(userKey) || 'null'); } catch { return null; }
-    }
-
-    function applyTheme(theme) {
-        document.documentElement.dataset.theme = theme;
-        try { localStorage.setItem(themeKey, theme); } catch (e) {}
-        if (el.themeToggle) {
-            el.themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-        }
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0f1e' : '#f1f5ff');
-    }
-    window.toggleTheme = function () {
-        const cur = document.documentElement.dataset.theme || 'light';
-        applyTheme(cur === 'dark' ? 'light' : 'dark');
-    };
-    applyTheme(document.documentElement.dataset.theme || 'light');
-
-    let scrollScheduled = false;
-    function handleScroll() {
-        scrollScheduled = false;
-        const h = document.documentElement;
-        const ratio = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
-        const scrolled = Math.min(100, Math.max(0, ratio * 100));
-        el.scrollProgress.style.width = scrolled + '%';
-        el.header.classList.toggle('scrolled', h.scrollTop > 20);
-        el.toTop.classList.toggle('show', h.scrollTop > 380);
-        el.ring.style.strokeDashoffset = ringLength * (1 - ratio);
-    }
-    function onScroll() {
-        if (scrollScheduled) return;
-        scrollScheduled = true;
-        requestAnimationFrame(handleScroll);
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    if (canHover && !reduceMotion && el.aura) {
-        let auraX = window.innerWidth / 2, auraY = window.innerHeight / 2;
-        let curX = auraX, curY = auraY;
-        let scheduled = false;
-
-        window.addEventListener('mousemove', function (e) {
-            curX = e.clientX;
-            curY = e.clientY;
-            if (!scheduled) {
-                scheduled = true;
-                requestAnimationFrame(function () {
-                    scheduled = false;
-                    auraX += (curX - auraX) * 0.14;
-                    auraY += (curY - auraY) * 0.14;
-                    el.aura.style.transform = 'translate(' + (auraX - 170) + 'px,' + (auraY - 170) + 'px)';
-                    el.aura.style.opacity = '1';
-                });
-            }
-        }, { passive: true });
-
-        window.addEventListener('mouseleave', function () { el.aura.style.opacity = '0'; });
-    } else if (el.aura) {
-        el.aura.style.display = 'none';
-    }
-
-    (function initParticles() {
-        if (reduceMotion) return;
-        const canvas = document.getElementById('particleCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d', { alpha: true });
-        let w = 0, h = 0, dpr = 1;
-        let particles = [];
-        const mouse = { x: null, y: null };
-        const isSmall = window.innerWidth < 768;
-        const count = isSmall ? 26 : 60;
-        let rafId = null;
-        let running = false;
-
-        function resize() {
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-            w = window.innerWidth;
-            h = window.innerHeight;
-            canvas.width = w * dpr;
-            canvas.height = h * dpr;
-            canvas.style.width = w + 'px';
-            canvas.style.height = h + 'px';
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        resize();
-
-        let resizeTimer;
-        window.addEventListener('resize', function () {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(resize, 180);
-        }, { passive: true });
-
-        window.addEventListener('mousemove', function (e) {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-        }, { passive: true });
-        window.addEventListener('mouseleave', function () { mouse.x = null; mouse.y = null; });
-
-        for (let i = 0; i < count; i++) {
-            particles.push({
-                x: Math.random() * w,
-                y: Math.random() * h,
-                vx: (Math.random() - 0.5) * 0.4,
-                vy: (Math.random() - 0.5) * 0.4,
-                r: Math.random() * 2 + 1
-            });
-        }
-
-        function draw() {
-            if (!running) return;
-            ctx.clearRect(0, 0, w, h);
-            const dark = document.documentElement.dataset.theme === 'dark';
-
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                if (p.x < 0 || p.x > w) p.vx *= -1;
-                if (p.y < 0 || p.y > h) p.vy *= -1;
-
-                if (mouse.x !== null && canHover) {
-                    const dx = p.x - mouse.x;
-                    const dy = p.y - mouse.y;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < 130 && dist > 0) {
-                        p.x += dx / dist * 0.9;
-                        p.y += dy / dist * 0.9;
-                    }
-                }
-
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = dark ? 'rgba(96, 165, 250, 0.55)' : 'rgba(37, 99, 235, 0.35)';
-                ctx.fill();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    const q = particles[j];
-                    const d = Math.hypot(p.x - q.x, p.y - q.y);
-                    if (d < 125) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(q.x, q.y);
-                        ctx.strokeStyle = dark
-                            ? 'rgba(167, 139, 250, ' + ((1 - d / 125) * 0.32) + ')'
-                            : 'rgba(99, 102, 241, ' + ((1 - d / 125) * 0.22) + ')';
-                        ctx.lineWidth = 1;
-                        ctx.stroke();
-                    }
-                }
-            }
-            rafId = requestAnimationFrame(draw);
-        }
-
-        function start() {
-            if (running) return;
-            running = true;
-            rafId = requestAnimationFrame(draw);
-        }
-        function stop() {
-            running = false;
-            if (rafId) cancelAnimationFrame(rafId);
-            rafId = null;
-        }
-
-        document.addEventListener('visibilitychange', function () {
-            if (document.hidden) stop(); else start();
-        });
-        start();
-    })();
-
-    /* ======= 3D-наклон мокапа (только desktop) ======= */
-    if (canHover && !reduceMotion && el.heroVisual && el.mockupStage) {
-        el.heroVisual.addEventListener('mousemove', function (e) {
-            const rect = el.heroVisual.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
-            el.mockupStage.style.transform = 'rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 12) + 'deg)';
-        }, { passive: true });
-        el.heroVisual.addEventListener('mouseleave', function () {
-            el.mockupStage.style.transform = 'rotateY(0deg) rotateX(0deg)';
-        });
-    }
-
-    function attachTiltAndSpotlight(card) {
-        if (!canHover || reduceMotion) return;
-        if (card.dataset.tiltBound) return;
-        card.dataset.tiltBound = '1';
-        const strength = card.classList.contains('tilt-mini') ? 4 : 7;
-        card.addEventListener('mousemove', function (e) {
-            const rect = card.getBoundingClientRect();
-            const px = e.clientX - rect.left;
-            const py = e.clientY - rect.top;
-            const x = px / rect.width - 0.5;
-            const y = py / rect.height - 0.5;
-            card.style.setProperty('--mouse-x', px + 'px');
-            card.style.setProperty('--mouse-y', py + 'px');
-            card.style.setProperty('--mx', px + 'px');
-            card.style.setProperty('--my', py + 'px');
-            card.style.transform = 'perspective(900px) rotateX(' + (-y * strength) + 'deg) rotateY(' + (x * strength) + 'deg) translateY(-4px)';
-        }, { passive: true });
-        card.addEventListener('mouseleave', function () { card.style.transform = ''; });
-    }
-
-    /* ======= RIPPLE ======= */
-    function attachRipple(btn) {
-        if (btn.dataset.rippleAttached) return;
-        btn.dataset.rippleAttached = '1';
-        btn.addEventListener('click', function (e) {
-            if (reduceMotion) return;
-            const rect = btn.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            const ripple = document.createElement('span');
-            ripple.className = 'ripple';
-            ripple.style.width = ripple.style.height = size + 'px';
-            ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-            ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-            btn.appendChild(ripple);
-            setTimeout(function () { ripple.remove(); }, 680);
-        });
-    }
-
-    function bindInteractive() {
-        document.querySelectorAll('.btn').forEach(attachRipple);
-        document.querySelectorAll('.tilt-card, .tilt-mini').forEach(attachTiltAndSpotlight);
-    }
-
-    const revealObserver = ('IntersectionObserver' in window)
-        ? new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
-        : null;
-
-    function observeReveals() {
-        if (!revealObserver) {
-            document.querySelectorAll('.reveal').forEach(function (n) { n.classList.add('visible'); });
-            return;
-        }
-        document.querySelectorAll('.reveal:not(.visible)').forEach(function (n) { revealObserver.observe(n); });
-    }
-
-    function animateCounters() {
-        if (reduceMotion || !('IntersectionObserver' in window)) {
-            document.querySelectorAll('[data-target]').forEach(function (n) {
-                n.textContent = n.dataset.target + (n.dataset.suffix || '');
-            });
-            return;
-        }
-        const obs = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
-                const node = entry.target;
-                const target = Number(node.dataset.target || 0);
-                const suffix = node.dataset.suffix || '';
-                let current = 0;
-                const step = Math.max(1, Math.ceil(target / 40));
-                const timer = setInterval(function () {
-                    current += step;
-                    if (current >= target) {
-                        current = target;
-                        clearInterval(timer);
-                    }
-                    node.textContent = current + suffix;
-                }, 26);
-                obs.unobserve(node);
-            });
-        }, { threshold: 0.5 });
-        document.querySelectorAll('[data-target]').forEach(function (n) { obs.observe(n); });
-    }
-
-    window.toggleMenu = function () {
-        const open = !el.mobileMenu.classList.contains('open');
-        el.mobileMenu.classList.toggle('open', open);
-        el.burger.classList.toggle('open', open);
-        el.burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        el.mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
-    };
-    window.closeMenu = function () {
-        el.mobileMenu.classList.remove('open');
-        el.burger.classList.remove('open');
-        el.burger.setAttribute('aria-expanded', 'false');
-        el.mobileMenu.setAttribute('aria-hidden', 'true');
-    };
-
-    async function loadMaterials() {
-        try {
-            const res = await fetch('/materials.json');
-            materials = await res.json();
-        } catch (e) { materials = []; }
-        buildFilters();
-        renderMaterials();
-        updateAuthState();
-        bindInteractive();
-        observeReveals();
-    }
-
-    function buildFilters() {
-        const cats = [];
-        const seen = {};
-        for (const m of materials) {
-            if (!seen[m.category]) { seen[m.category] = 1; cats.push(m.category); }
-        }
-        const frag = document.createDocumentFragment();
-        const allBtn = document.createElement('button');
-        allBtn.className = 'filter-btn active';
-        allBtn.textContent = 'Все';
-        allBtn.onclick = function () { filterMaterials('all', allBtn); };
-        frag.appendChild(allBtn);
-
-        cats.forEach(function (cat) {
-            const btn = document.createElement('button');
-            btn.className = 'filter-btn';
-            btn.textContent = cat;
-            btn.onclick = function () { filterMaterials(cat, btn); };
-            frag.appendChild(btn);
-        });
-
-        el.filters.innerHTML = '';
-        el.filters.appendChild(frag);
-    }
-
-    function renderAuthArea(container, logged, user) {
-        if (!container) return;
-        if (logged && user) {
-            const initial = user.name ? user.name.trim().charAt(0).toUpperCase() : 'U';
-            if (container === el.mobileAuthArea) {
-                container.innerHTML = '<span class="user-chip"><span class="user-avatar">' + initial + '</span>' + user.name + '</span>' +
-                    '<button class="btn btn-outline" onclick="logout(); closeMenu();" style="width:100%;">Выйти</button>';
-            } else {
-                container.innerHTML = '<span class="user-chip"><span class="user-avatar">' + initial + '</span>' + user.name + '</span>' +
-                    '<button class="btn btn-outline" onclick="logout()">Выйти</button>';
-            }
-        } else {
-            container.innerHTML = '<button class="btn guest-only" onclick="openAuth(\'register\'); closeMenu();">Регистрация</button>';
-        }
-    }
-
-    function updateAuthState() {
-        const logged = !!(getToken() && getUser());
-        const user = getUser();
-        document.body.classList.toggle('logged-in', logged);
-
-        renderAuthArea(el.authArea, logged, user);
-        renderAuthArea(el.mobileAuthArea, logged, user);
-
-        if (logged && user) {
-            el.ctaTitle.textContent = 'Добро пожаловать, ' + user.name;
-            el.ctaSubtitle.textContent = 'Вам открыт полный доступ ко всем материалам библиотеки.';
-        } else {
-            el.ctaTitle.textContent = 'Получите доступ ко всей библиотеке';
-            el.ctaSubtitle.textContent = 'Регистрация занимает меньше минуты и открывает все материалы каталога.';
-        }
-        bindInteractive();
-    }
-
-    let searchTimer;
-    window.onSearchInput = function () {
-        clearTimeout(searchTimer);
-        searchTimer = setTimeout(renderMaterials, 120);
-    };
-
-    function renderMaterials() {
-        const query = el.searchInput.value.trim().toLowerCase();
-        const logged = !!(getToken() && getUser());
-
-        const filtered = materials.filter(function (item) {
-            const matchCategory = currentCategory === 'all' || item.category === currentCategory;
-            const matchQuery = !query || item.title.toLowerCase().includes(query);
-            return matchCategory && matchQuery;
-        });
-
-        if (!filtered.length) {
-            el.grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;">Ничего не найдено.</p>';
-            return;
-        }
-
-        const frag = document.createDocumentFragment();
-        filtered.forEach(function (item, index) {
-            const card = document.createElement('div');
-            card.className = 'card tilt-card';
-            card.style.animationDelay = Math.min(index * 0.045, 0.45) + 's';
-
-            const inner = document.createElement('div');
-            const badge = document.createElement('span');
-            badge.className = 'badge';
-            badge.textContent = item.category;
-            const h4 = document.createElement('h4');
-            h4.textContent = item.title;
-            const p = document.createElement('p');
-            p.textContent = 'Тип: ' + item.type + ' • Объём: ' + item.pages;
-            inner.appendChild(badge);
-            inner.appendChild(h4);
-            inner.appendChild(p);
-
-            const footer = document.createElement('div');
-            footer.className = 'card-footer';
-            const status = document.createElement('span');
-            status.textContent = logged ? 'Доступ открыт' : 'Только после регистрации';
-            const openBtn = document.createElement('button');
-            openBtn.textContent = logged ? 'Открыть' : 'Открыть (регистрация)';
-            openBtn.onclick = function () { openMaterial(item.id, item.title); };
-            footer.appendChild(status);
-            footer.appendChild(openBtn);
-
-            card.appendChild(inner);
-            card.appendChild(footer);
-            frag.appendChild(card);
-        });
-
-        el.grid.innerHTML = '';
-        el.grid.appendChild(frag);
-        document.querySelectorAll('#materialsGrid .card').forEach(attachTiltAndSpotlight);
-    }
-
-    function filterMaterials(category, btn) {
-        currentCategory = category;
-        document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        renderMaterials();
-    }
-
-    function openMaterial(id, title) {
-        if (getToken() && getUser()) {
-            window.open('/material/' + encodeURIComponent(id) + '?token=' + encodeURIComponent(getToken()), '_blank', 'noopener');
-        } else {
-            pendingMaterial = { id: id, title: title };
-            openAuth('register');
-        }
-    }
-
-    function trapFocus(e) {
-        if (e.key !== 'Tab') return;
-        const focusables = el.modalBox.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-        const list = Array.prototype.filter.call(focusables, function (n) { return n.offsetParent !== null; });
-        if (!list.length) return;
-        const first = list[0];
-        const last = list[list.length - 1];
-
-        if (e.shiftKey && document.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-        }
-    }
-
-    window.openAuth = function (mode) {
-        authMode = mode;
-        applyAuthMode();
-        el.formWrap.style.display = 'block';
-        el.successBox.classList.remove('show');
-        el.authError.style.display = 'none';
-        lastFocusBeforeModal = document.activeElement;
-        el.modal.classList.add('active');
-        el.modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        setTimeout(function () {
-            const firstInput = authMode === 'register' ? el.authName : el.authEmail;
-            if (firstInput) firstInput.focus();
-        }, 60);
-        el.modalBox.addEventListener('keydown', trapFocus);
-    };
-
-    window.closeAuth = function () {
-        el.modal.classList.remove('active');
-        el.modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        el.modalBox.removeEventListener('keydown', trapFocus);
-        if (lastFocusBeforeModal && lastFocusBeforeModal.focus) lastFocusBeforeModal.focus();
-    };
-
-    function applyAuthMode() {
-        const isReg = authMode === 'register';
-        el.authTitle.innerText = isReg ? 'Регистрация' : 'Вход';
-        el.authSubtitle.innerText = isReg
-            ? 'Создайте аккаунт, чтобы открыть материалы'
-            : 'Войдите, чтобы продолжить чтение';
-        el.nameField.style.display = isReg ? 'block' : 'none';
-        el.authBtn.innerText = isReg ? 'Зарегистрироваться' : 'Войти';
-        el.authSwitch.innerText = isReg ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрироваться';
-    }
-
-    window.toggleAuthMode = function () {
-        authMode = authMode === 'register' ? 'login' : 'register';
-        applyAuthMode();
-        el.authError.style.display = 'none';
-    };
-
-    window.togglePassword = function () {
-        const input = el.authPassword;
-        if (input.type === 'password') {
-            input.type = 'text';
-            el.eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
-        } else {
-            input.type = 'password';
-            el.eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
-        }
-    };
-
-    function shakeModal() {
-        el.modalBox.classList.remove('shake');
-        void el.modalBox.offsetWidth;
-        el.modalBox.classList.add('shake');
-    }
-
-    window.submitAuth = async function (e) {
-        e.preventDefault();
-        el.authBtn.disabled = true;
-        el.authError.style.display = 'none';
-
-        const payload = {
-            name: el.authName.value.trim(),
-            email: el.authEmail.value.trim(),
-            password: el.authPassword.value
-        };
-
-        const url = authMode === 'register' ? '/api/register' : '/api/login';
-
-        try {
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            const data = await res.json();
-
-            if (!data.ok) {
-                el.authError.innerText = data.error || 'Ошибка';
-                el.authError.style.display = 'block';
-                shakeModal();
-                el.authBtn.disabled = false;
-                return;
-            }
-
-            try {
-                localStorage.setItem(tokenKey, data.token);
-                localStorage.setItem(userKey, JSON.stringify(data.user));
-            } catch (err) {}
-
-            el.formWrap.style.display = 'none';
-            el.successBox.classList.add('show');
-
-            updateAuthState();
-            renderMaterials();
-
-            setTimeout(function () {
-                closeAuth();
-                e.target.reset();
-                el.authBtn.disabled = false;
-
-                if (pendingMaterial) {
-                    const id = pendingMaterial.id;
-                    pendingMaterial = null;
-                    window.open('/material/' + encodeURIComponent(id) + '?token=' + encodeURIComponent(data.token), '_blank', 'noopener');
-                }
-            }, 900);
-        } catch (err) {
-            el.authError.innerText = 'Ошибка сети';
-            el.authError.style.display = 'block';
-            shakeModal();
-            el.authBtn.disabled = false;
-        }
-    };
-
-    window.logout = function () {
-        localStorage.removeItem(tokenKey);
-        localStorage.removeItem(userKey);
-        updateAuthState();
-        renderMaterials();
-    };
-
-    el.modal.addEventListener('click', function (e) {
-        if (e.target === el.modal) closeAuth();
-    });
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-            if (el.modal.classList.contains('active')) closeAuth();
-            if (el.mobileMenu.classList.contains('open')) closeMenu();
-        }
-    });
-
-    loadMaterials();
-    observeReveals();
-    animateCounters();
-
-    applyTheme(document.documentElement.dataset.theme || 'light');
-})();
+let materials = [];
+let currentCategory = 'all';
+let authMode = 'register';
+let pendingMaterial = null;
+let currentMaterial = null;
+
+const tokenKey = 'edulib_token';
+const userKey = 'edulib_user';
+const themeKey = 'edulib_theme';
+const usersStoreKey = 'edulib_users_db';
+
+function getToken() { return localStorage.getItem(tokenKey) || ''; }
+function getUser() { try { return JSON.parse(localStorage.getItem(userKey) || 'null'); } catch { return null; } }
+function getUsersDb() { try { return JSON.parse(localStorage.getItem(usersStoreKey) || '[]'); } catch { return []; } }
+function saveUsersDb(db) { localStorage.setItem(usersStoreKey, JSON.stringify(db)); }
+
+function applyTheme(theme) {
+document.documentElement.dataset.theme = theme;
+try { localStorage.setItem(themeKey, theme); } catch (e) {}
+}
+function toggleTheme() {
+const cur = document.documentElement.dataset.theme || 'light';
+applyTheme(cur === 'dark' ? 'light' : 'dark');
+}
+
+window.addEventListener('scroll', () => {
+document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+async function loadMaterials() {
+try {
+const res = await fetch('materials.json');
+materials = await res.json();
+} catch (e) {
+materials = [];
+}
+buildFilters();
+updateStats();
+renderMaterials();
+updateAuthState();
+}
+
+function buildFilters() {
+const filters = document.getElementById('filters');
+const cats = [...new Set(materials.map(m => m.category))];
+filters.innerHTML = '<button class="filter-btn active" onclick="filterMaterials(\'all\', this)">Все</button>';
+cats.forEach(cat => {
+const btn = document.createElement('button');
+btn.className = 'filter-btn';
+btn.textContent = cat;
+btn.onclick = () => filterMaterials(cat, btn);
+filters.appendChild(btn);
+});
+}
+
+function updateStats() {
+document.getElementById('statCount').textContent = (materials.length || 30) + '+';
+document.getElementById('statCats').textContent = new Set(materials.map(m => m.category)).size || 9;
+}
+
+function updateAuthState() {
+const logged = !!(getToken() && getUser());
+const user = getUser();
+document.body.classList.toggle('logged-in', logged);
+const area = document.getElementById('authArea');
+
+if (logged && user) {
+const initial = user.name ? user.name.trim().charAt(0).toUpperCase() : 'U';
+area.innerHTML = `
+<span class="user-chip"><span class="user-avatar">${initial}</span>${user.name}</span>
+<button class="btn btn-outline" onclick="logout()">Выйти</button>
+`;
+document.getElementById('ctaTitle').textContent = `Добро пожаловать, ${user.name}`;
+document.getElementById('ctaSubtitle').textContent = 'Вам открыт полный доступ ко всем материалам библиотеки.';
+} else {
+area.innerHTML = `<button class="btn guest-only" onclick="openAuth('register')">Регистрация</button>`;
+document.getElementById('ctaTitle').textContent = 'Получите доступ ко всей библиотеке';
+document.getElementById('ctaSubtitle').textContent = 'Регистрация занимает меньше минуты и открывает все материалы каталога.';
+}
+}
+
+function renderMaterials() {
+const grid = document.getElementById('materialsGrid');
+const query = document.getElementById('searchInput').value.trim().toLowerCase();
+const logged = !!(getToken() && getUser());
+
+const filtered = materials.filter(item => {
+const matchCategory = currentCategory === 'all' || item.category === currentCategory;
+const matchQuery = !query || item.title.toLowerCase().includes(query);
+return matchCategory && matchQuery;
+});
+
+if (!filtered.length) {
+grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;">Ничего не найдено.</p>';
+return;
+}
+
+grid.innerHTML = filtered.map(item => `
+<div class="card">
+<div>
+<span class="badge">${item.category}</span>
+<h4>${item.title}</h4>
+<p>Тип: ${item.type} • Объём: ${item.pages}</p>
+</div>
+<div class="card-footer">
+<span>${logged ? 'Доступ открыт' : 'Только после регистрации'}</span>
+<button onclick="openMaterial(${item.id})">${logged ? 'Открыть' : 'Открыть (регистрация)'}</button>
+</div>
+</div>
+`).join('');
+}
+
+function filterMaterials(category, btn) {
+currentCategory = category;
+document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+renderMaterials();
+}
+
+function openMaterial(id) {
+const item = materials.find(m => Number(m.id) === Number(id));
+if (!item) return;
+
+if (!(getToken() && getUser())) {
+pendingMaterial = item;
+openAuth('register');
+return;
+}
+
+currentMaterial = item;
+document.getElementById('matBadge').textContent = item.category;
+document.getElementById('matTitle').textContent = item.title;
+document.getElementById('matMeta').textContent = `Тип: ${item.type} • Объём: ${item.pages}`;
+
+const sections = Array.isArray(item.sections) && item.sections.length
+? item.sections
+: [
+{ title: '1. Теоретический обзор', text: 'Краткий обзор ключевых понятий и определений по теме.' },
+{ title: '2. Практические рекомендации', text: 'Порядок изучения материала, примеры и типовые задания.' },
+{ title: '3. Вопросы для самопроверки', text: 'Ответьте на вопросы после изучения конспекта, чтобы закрепить материал.' }
+];
+
+document.getElementById('matSections').innerHTML = sections.map(s => `
+<div class="block">
+<h3>${s.title}</h3>
+<p>${s.text}</p>
+</div>
+`).join('');
+
+document.getElementById('materialModal').classList.add('active');
+document.body.style.overflow = 'hidden';
+}
+
+function closeMaterial() {
+document.getElementById('materialModal').classList.remove('active');
+document.body.style.overflow = '';
+}
+
+function saveMaterialDoc() {
+if (!currentMaterial) return;
+const user = getUser() || { name: 'Пользователь', email: '' };
+const item = currentMaterial;
+const sections = Array.isArray(item.sections) && item.sections.length
+? item.sections
+: [
+{ title: '1. Теоретический обзор', text: 'Краткий обзор ключевых понятий и определений по теме.' },
+{ title: '2. Практические рекомендации', text: 'Порядок изучения материала, примеры и типовые задания.' },
+{ title: '3. Вопросы для самопроверки', text: 'Ответьте на вопросы после изучения конспекта, чтобы закрепить материал.' }
+];
+
+const sectionsHtml = sections.map(s => `<h2>${s.title}</h2><p>${s.text}</p>`).join('');
+const dateStr = new Date().toLocaleDateString('ru-RU');
+
+const doc = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>${item.title}</title>
+<style>
+@page { size: A4; margin: 2cm; }
+body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: #000; }
+h1 { font-family: Arial, sans-serif; font-size: 18pt; margin: 10pt 0 6pt; }
+h2 { font-family: Arial, sans-serif; font-size: 13pt; margin: 16pt 0 6pt; color: #1d4ed8; }
+p { margin: 0 0 10pt; text-align: justify; }
+</style>
+</head>
+<body>
+<h1>${item.title}</h1>
+<p>Предмет: ${item.category} | Тип: ${item.type} | Объём: ${item.pages}</p>
+${sectionsHtml}
+<p>Материал сохранён пользователем: ${user.name} (${user.email}) | Дата: ${dateStr}</p>
+</body>
+</html>
+`;
+
+const blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `EduLib_material_${item.id}.doc`;
+document.body.appendChild(a);
+a.click();
+a.remove();
+URL.revokeObjectURL(url);
+}
+
+function openAuth(mode) {
+authMode = mode;
+applyAuthMode();
+document.getElementById('authError').style.display = 'none';
+document.getElementById('authSuccess').style.display = 'none';
+document.getElementById('authModal').classList.add('active');
+document.body.style.overflow = 'hidden';
+}
+
+function closeAuth() {
+document.getElementById('authModal').classList.remove('active');
+document.body.style.overflow = '';
+}
+
+function applyAuthMode() {
+const isReg = authMode === 'register';
+document.getElementById('authTitle').innerText = isReg ? 'Регистрация' : 'Вход';
+document.getElementById('authSubtitle').innerText = isReg ? 'Создайте аккаунт, чтобы открыть материалы' : 'Войдите, чтобы продолжить чтение';
+document.getElementById('nameField').style.display = isReg ? 'block' : 'none';
+document.getElementById('authBtn').innerText = isReg ? 'Зарегистрироваться' : 'Войти';
+document.getElementById('authSwitch').innerText = isReg ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрироваться';
+}
+
+function toggleAuthMode() {
+authMode = authMode === 'register' ? 'login' : 'register';
+applyAuthMode();
+document.getElementById('authError').style.display = 'none';
+}
+
+function submitAuth(e) {
+e.preventDefault();
+const errEl = document.getElementById('authError');
+const okEl = document.getElementById('authSuccess');
+errEl.style.display = 'none';
+okEl.style.display = 'none';
+
+const name = document.getElementById('authName').value.trim();
+const email = document.getElementById('authEmail').value.trim().toLowerCase();
+const password = document.getElementById('authPassword').value;
+
+if (authMode === 'register') {
+if (name.length < 2) return showErr('Укажите имя (минимум 2 символа)');
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('Некорректный e-mail');
+if (password.length < 4) return showErr('Пароль минимум 4 символа');
+
+const db = getUsersDb();
+if (db.some(u => u.email === email)) return showErr('Этот e-mail уже зарегистрирован. Войдите.');
+
+const user = { name, email, password, token: 'local_' + Date.now() };
+db.push(user);
+saveUsersDb(db);
+
+localStorage.setItem(tokenKey, user.token);
+localStorage.setItem(userKey, JSON.stringify({ name: user.name, email: user.email }));
+} else {
+const db = getUsersDb();
+const user = db.find(u => u.email === email && u.password === password);
+if (!user) return showErr('Неверный e-mail или пароль');
+user.token = 'local_' + Date.now();
+saveUsersDb(db);
+localStorage.setItem(tokenKey, user.token);
+localStorage.setItem(userKey, JSON.stringify({ name: user.name, email: user.email }));
+}
+
+okEl.textContent = 'Успешно';
+okEl.style.display = 'block';
+updateAuthState();
+renderMaterials();
+
+setTimeout(() => {
+closeAuth();
+e.target.reset();
+if (pendingMaterial) {
+const item = pendingMaterial;
+pendingMaterial = null;
+openMaterial(item.id);
+}
+}, 500);
+}
+
+function showErr(msg) {
+const el = document.getElementById('authError');
+el.textContent = msg;
+el.style.display = 'block';
+}
+
+function logout() {
+localStorage.removeItem(tokenKey);
+localStorage.removeItem(userKey);
+updateAuthState();
+renderMaterials();
+}
+
+document.getElementById('authModal').addEventListener('click', function (e) {
+if (e.target === this) closeAuth();
+});
+document.getElementById('materialModal').addEventListener('click', function (e) {
+if (e.target === this) closeMaterial();
+});
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Escape') {
+closeAuth();
+closeMaterial();
+}
+});
+
+loadMaterials();
 </script>
 </body>
 </html>
